@@ -28,14 +28,14 @@ class Exporter
     public function export(string $outputPath): int
     {
         $out = fopen($outputPath, 'w');
-        fputcsv($out, ['id', 'total', 'status']); // رؤوس الأعمدة
+        fputcsv($out, ['id', 'total', 'status'], ',', '"', ''); // رؤوس الأعمدة
 
         $lastId = 0;
         $written = 0;
         // chunking: نجيب 1000 صف كل مرة بدل كل الجدول
         while (($chunk = $this->fetchChunk($lastId, 1000)) !== []) {
             foreach ($chunk as $row) {
-                fputcsv($out, $row); // كتابة مباشرة على الملف
+                fputcsv($out, $row, ',', '"', ''); // كتابة مباشرة على الملف
                 $lastId = $row['id'];
                 $written++;
             }

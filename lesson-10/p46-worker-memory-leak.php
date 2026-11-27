@@ -22,7 +22,7 @@ class LeakyWorker
     public function handle(array $job): void
     {
         // كل job بتسجل بيانات في الـ static array — ودي بتكبر للأبد
-        self::$processedLog[] = str_repeat('x', 10000); // محاكاة بيانات
+        self::$processedLog[] = str_repeat('x', 200000); // محاكاة بيانات (200 كيلو لكل job)
     }
 
     public static function leakedCount(): int
@@ -35,7 +35,7 @@ for ($i = 0; $i < 5; $i++) {
     (new LeakyWorker())->handle(['id' => $i]);
     // memory_get_usage: القياس الحقيقي للذاكرة
     printf("بعد %d jobs: الذاكرة %.2f MB — عناصر متسربة: %d\n",
-        $i + 1, memory_get_usage(true) / 1048576, LeakyWorker::leakedCount());
+        $i + 1, memory_get_usage() / 1048576, LeakyWorker::leakedCount());
 }
 
 /* القياس في الإنتاج:

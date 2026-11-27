@@ -18,7 +18,7 @@ function readRows(string $path): Generator
     while (($line = fgets($handle)) !== false) {
         $lineNo++;
         // نرجع رقم السطر معاه: ده اللي بيخلّينا نكمل بعد انقطاع
-        yield $lineNo => str_getcsv(trim($line));
+        yield $lineNo => str_getcsv(trim($line), ',', '"', '');
     }
     fclose($handle);
 }
